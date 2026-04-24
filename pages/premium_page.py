@@ -28,22 +28,47 @@ class PremiumPage(BasePage):
 
     @allure.step("Заполняем форму оплаты")
     def fill_payment_form(self, card_number, expiry, cvv, name):
-        def slow_type(element, text, delay=0.05):
-            for char in text:
-                element.send_keys(char)
-                time.sleep(delay)
-
+        # Номер карты — через execute_script
         card_number_field = self.check_clickable(PremiumPageLocators.card_number_input)
-        slow_type(card_number_field, card_number)
+        self.driver.execute_script("arguments[0].value = arguments[1];", card_number_field, card_number)
+        self.driver.execute_script("arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
+                                   card_number_field)
+        time.sleep(0.5)  # ждём валидацию номера
 
+        # Срок — через send_keys
         expiry_field = self.driver.find_element(*PremiumPageLocators.card_expiry_input)
-        slow_type(expiry_field, expiry)
+        expiry_field.clear()
+        expiry_field.send_keys(expiry)
+        time.sleep(0.3)  # ждём валидацию срока
 
+        # CVV — через send_keys
         cvv_field = self.driver.find_element(*PremiumPageLocators.card_cvv_input)
-        slow_type(cvv_field, cvv)
+        cvv_field.clear()
+        cvv_field.send_keys(cvv)
+        time.sleep(0.3)  # ждём валидацию CVV
 
+        # Имя
         name_field = self.driver.find_element(*PremiumPageLocators.card_name_input)
         name_field.send_keys(name)
+
+
+    # def fill_payment_form(self, card_number, expiry, cvv, name):
+    #     def slow_type(element, text, delay=0.05):
+    #         for char in text:
+    #             element.send_keys(char)
+    #             time.sleep(delay)
+    #
+    #     card_number_field = self.check_clickable(PremiumPageLocators.card_number_input)
+    #     slow_type(card_number_field, card_number)
+    #
+    #     expiry_field = self.driver.find_element(*PremiumPageLocators.card_expiry_input)
+    #     slow_type(expiry_field, expiry)
+    #
+    #     cvv_field = self.driver.find_element(*PremiumPageLocators.card_cvv_input)
+    #     slow_type(cvv_field, cvv)
+    #
+    #     name_field = self.driver.find_element(*PremiumPageLocators.card_name_input)
+    #     name_field.send_keys(name)
 
     @allure.step("Нажимаем кнопку 'Оплатить'")
     def click_pay(self):

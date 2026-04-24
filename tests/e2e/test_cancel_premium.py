@@ -6,14 +6,14 @@ from pages.trainer_page import TrainerPage
 
 @allure.title("Отмена Премиума")
 @allure.tag("Premium")
-def test_cancel_premium(authorized_user, buy_premium_via_api):
+def test_cancel_premium(authorized_user, buy_premium_vip_api):
     driver = authorized_user
-    trainer_page = TrainerPage(driver, TEST_TRAINER_ID)
     premium_page = PremiumPage(driver)
+    trainer_page = TrainerPage(driver, TEST_TRAINER_ID)
 
-    trainer_page.open_page()
-    trainer_page.should_be_loaded()
-
-    premium_page.open_premium_settings()
+    premium_page.open_page()
     premium_page.cancel_subscription()
     premium_page.check_cancel_message()
+
+    trainer_page.open_page()
+    assert not trainer_page.is_premium_active(), "Премиум всё ещё отображается после отмены"

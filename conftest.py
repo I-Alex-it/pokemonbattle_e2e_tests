@@ -59,7 +59,7 @@ def clear_premium():
     )
 
 @pytest.fixture
-def buy_premium_via_api():
+def buy_premium_vip_api():
     """Покупает премиум через API (перед тестом отмены)"""
     token = os.getenv("TRAINER_TOKEN")
     if not token:
