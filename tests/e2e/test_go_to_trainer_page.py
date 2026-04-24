@@ -1,18 +1,15 @@
-from locators.pokemons_list_locators import PokemonsListLocators
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
+import allure
+from pages.pokemons_page import PokemonsPage
 
+
+@allure.title("Переход на страницу тренера с главной")
+@allure.tag("Navigation")
 def test_go_to_trainer_page(authorized_user):
     driver = authorized_user
-    wait = WebDriverWait(driver, 5)
+    pokemons_page = PokemonsPage(driver)
 
-    driver.get("https://pokemonbattle.ru/")
-    assert driver.current_url == "https://pokemonbattle.ru/"
+    pokemons_page.open_page()
+    assert driver.current_url == pokemons_page.URL
 
-    trainers_button = wait.until(
-        EC.element_to_be_clickable(PokemonsListLocators.trainers_button)
-    )
-    trainers_button.click()
-
-    wait.until(EC.url_to_be("https://pokemonbattle.ru/trainers"))
+    pokemons_page.go_to_trainer_page()
     assert driver.current_url == "https://pokemonbattle.ru/trainers"

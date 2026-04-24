@@ -1,30 +1,16 @@
-from selenium.webdriver.support.ui import WebDriverWait
-from selenium.webdriver.support import expected_conditions as EC
-
+import allure
 from data.test_trainer_data import TEST_TRAINER_ID
-from locators.personal_page_locators import PersonalPageLocators
-from locators.pokemons_list_locators import PokemonsListLocators
+from pages.trainer_page import TrainerPage
 
 
-def test_go_to_premium_from_trainer_page(authorized_user):
+@allure.title("Переход со страницы тренера в раздел покупки Премиума")
+@allure.tag("Navigation")
+def test_go_to_premium_from_trainer(authorized_user):
     driver = authorized_user
-    wait = WebDriverWait(driver, 5)
+    trainer_page = TrainerPage(driver, TEST_TRAINER_ID)
 
-    driver.get("https://pokemonbattle.ru/trainers")
-    wait.until(EC.url_to_be("https://pokemonbattle.ru/trainers"))
+    trainer_page.open_page()
+    trainer_page.should_be_loaded()
 
-    trainer_card_id = wait.until(
-        EC.element_to_be_clickable(PokemonsListLocators.trainer_card_id)
-    )
-    trainer_card_id.click()
-
-    wait.until(EC.url_to_be(f"https://pokemonbattle.ru/trainer/{TEST_TRAINER_ID}"))
-    assert driver.current_url == f"https://pokemonbattle.ru/trainer/{TEST_TRAINER_ID}"
-
-    pokemon_premium = wait.until(
-        EC.element_to_be_clickable(PersonalPageLocators.pokemon_premium)
-    )
-    pokemon_premium.click()
-
-    wait.until(EC.url_to_be("https://pokemonbattle.ru/premium"))
+    trainer_page.go_to_premium()
     assert driver.current_url == "https://pokemonbattle.ru/premium"
