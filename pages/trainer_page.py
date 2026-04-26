@@ -1,6 +1,8 @@
 import allure
 from locators.personal_page_locators import PersonalPageLocators
 from pages.base_page import BasePage
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
 
 
 class TrainerPage(BasePage):
@@ -29,3 +31,13 @@ class TrainerPage(BasePage):
         achievement = self.check_visible(PersonalPageLocators.achievement_beginning)
         classes = achievement.get_attribute("class")
         assert "active" in classes, f"Ачивка не активна. Классы: {classes}"
+
+    @allure.step("Проверяем, отображается ли премиум на странице тренера")
+    def is_premium_active(self) -> bool:
+        try:
+            WebDriverWait(self.driver, 1).until(
+                EC.visibility_of_element_located(PersonalPageLocators.PREMIUM_LABEL)
+            )
+            return True
+        except:
+            return False
