@@ -6,7 +6,7 @@ from pages.trainer_page import TrainerPage
 
 @allure.title("Отмена Премиума")
 @allure.tag("Premium")
-def test_cancel_premium(authorized_user, buy_premium_vip_api):
+def test_cancel_premium(authorized_user, buy_premium_via_api):
     driver = authorized_user
     premium_page = PremiumPage(driver)
     trainer_page = TrainerPage(driver, TEST_TRAINER_ID)

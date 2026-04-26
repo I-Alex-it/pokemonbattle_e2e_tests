@@ -8,28 +8,32 @@ pokemonbattle_e2e_tests/
 ├── .env
 ├── .gitignore
 ├── README.md
-├── conftest.py
 ├── requirements.txt
+├── conftest.py
 ├── data/
-│ └── test_trainer_data.py
+│   └── test_trainer_data.py
 ├── locators/
-│ ├── login_page_locators.py
-│ ├── personal_page_locators.py
-│ ├── pokemons_list_locators.py
-│ └── premium_page_locators.py
+│   ├── login_page_locators.py
+│   ├── personal_page_locators.py
+│   ├── pokemons_list_locators.py
+│   └── premium_page_locators.py
 ├── pages/
-│ ├── base_page.py
-│ ├── login_page.py
-│ ├── pokemons_page.py
-│ ├── trainer_page.py
-│ └── premium_page.py
+│   ├── base_page.py
+│   ├── login_page.py
+│   ├── pokemons_page.py
+│   ├── premium_page.py
+│   └── trainer_page.py
 └── tests/
-└── e2e/
-├── test_achievement_beginning.py
-├── test_buy_premium.py
-├── test_cancel_premium.py
-├── test_go_to_premium_from_trainer.py
-└── test_go_to_trainer_page.py
+    ├── e2e/
+    │   ├── test_achievement_beginning.py
+    │   ├── test_buy_premium.py
+    │   ├── test_cancel_premium.py
+    │   ├── test_go_to_premium_from_trainer.py
+    │   └── test_go_to_trainer_page.py
+    └── screenshot/
+        ├── test_payment_form_screenshot.py
+        ├── test_premium_price_screenshot.py
+        └── test_trainer_card_screenshot.py
 ```
 
 ## Запуск тестов
