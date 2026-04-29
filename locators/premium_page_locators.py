@@ -25,3 +25,12 @@ class PremiumPageLocators:
     cancel_premium_first = (By.XPATH, '//button[@id="cancel-premium"]')
     cancel_premium_confirm = (By.XPATH, '//button[@id="cancel-go-premium"]')
     cancel_success_message = (By.XPATH, '//div[text()="Вы отменили подписку :("]')
+
+    # цена за день
+    PRICE_PER_DAY = (By.XPATH, '//span[contains(@class, "k_skidka_premium")]')
+
+    POKEMON_PREMIUM_CARD = (By.XPATH, '//div[contains(@class, "login__content profile k_page_main_premium")]')
+
+    PAYMENT_FORM = (By.XPATH, '//main[contains(@class, "payment_page_content")]')
+    CARD_NUMBER_ERROR = (By.XPATH, '//span[@class="style_1_base_input_error" and text()="Неверный номер карты"]')
+    EXPIRY_ERROR = (By.XPATH, '//span[@class="style_1_base_input_error" and text()="Неверный срок"]')

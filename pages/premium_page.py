@@ -1,5 +1,6 @@
 import time
 import allure
+from selenium.webdriver.support import expected_conditions as EC
 from locators.premium_page_locators import PremiumPageLocators
 from pages.base_page import BasePage
 
@@ -28,28 +29,36 @@ class PremiumPage(BasePage):
 
     @allure.step("Заполняем форму оплаты")
     def fill_payment_form(self, card_number, expiry, cvv, name):
-        # Номер карты — через execute_script
+        # Номер карты
         card_number_field = self.check_clickable(PremiumPageLocators.card_number_input)
         self.driver.execute_script("arguments[0].value = arguments[1];", card_number_field, card_number)
         self.driver.execute_script("arguments[0].dispatchEvent(new Event('input', { bubbles: true }));",
                                    card_number_field)
-        time.sleep(0.5)  # ждём валидацию номера
 
-        # Срок — через send_keys
+        # Ждём, пока ошибка номера карты исчезнет (валидация прошла)
+        self.wait.until(
+            EC.invisibility_of_element_located(PremiumPageLocators.CARD_NUMBER_ERROR)
+        )
+
+        # Срок
         expiry_field = self.driver.find_element(*PremiumPageLocators.card_expiry_input)
-        expiry_field.clear()
         expiry_field.send_keys(expiry)
-        time.sleep(0.3)  # ждём валидацию срока
 
-        # CVV — через send_keys
+        # Ждём, пока ошибка срока исчезнет
+        self.wait.until(
+            EC.invisibility_of_element_located(PremiumPageLocators.EXPIRY_ERROR)
+        )
+
+        # CVV
         cvv_field = self.driver.find_element(*PremiumPageLocators.card_cvv_input)
-        cvv_field.clear()
         cvv_field.send_keys(cvv)
-        time.sleep(0.3)  # ждём валидацию CVV
 
         # Имя
         name_field = self.driver.find_element(*PremiumPageLocators.card_name_input)
         name_field.send_keys(name)
+
+        # Ждём, когда кнопка оплаты станет кликабельной
+        self.wait.until(EC.element_to_be_clickable(PremiumPageLocators.pay_button))
 
 
     # def fill_payment_form(self, card_number, expiry, cvv, name):
@@ -106,3 +115,16 @@ class PremiumPage(BasePage):
     def check_cancel_message(self):
         cancel_msg = self.check_visible(PremiumPageLocators.cancel_success_message)
         assert cancel_msg.text == "Вы отменили подписку :("
+
+    @allure.step("Ожидаем, что стоимость за день полностью видна")
+    def wait_discount_visible(self):
+        self.wait.until(
+            lambda d: d.find_element(*PremiumPageLocators.PRICE_PER_DAY).get_attribute("style").strip() == ""
+        )
+
+    @allure.step("Убираем фокус с формы оплаты")
+    def remove_focus(self):
+        """Кликает на форму, чтобы убрать фокус с последнего поля"""
+        payment_form = self.driver.find_element(*PremiumPageLocators.PAYMENT_FORM)
+        payment_form.click()
+        time.sleep(0.3)  # Даём время на обновление цветовой схемы
