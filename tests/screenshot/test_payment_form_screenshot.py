@@ -68,8 +68,6 @@ class TestPaymentFormScreenshot:
         premium_page.wait.until(
             EC.visibility_of_element_located(PremiumPageLocators.CARD_NUMBER_ERROR)
         )
-        card_number_field = driver.find_element(*PremiumPageLocators.card_number_input)
-        card_number_field.send_keys(INVALID_CARD_NUMBER)
 
         premium_page.remove_focus()
 
