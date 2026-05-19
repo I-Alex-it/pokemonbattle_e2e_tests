@@ -1,8 +1,9 @@
 import allure
+import pytest
 from data.test_trainer_data import TEST_TRAINER_ID
 from pages.trainer_page import TrainerPage
 
-
+@pytest.mark.ui
 @allure.title("Переход со страницы тренера в раздел покупки Премиума")
 @allure.tag("Navigation")
 def test_go_to_premium_from_trainer(authorized_user):
