@@ -9,6 +9,8 @@ from selenium.webdriver import Chrome
 from dotenv import load_dotenv
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
+from selenium import webdriver
+from selenium.webdriver.chrome.options import Options
 
 from data.test_trainer_data import (
     TEST_CARD_NUMBER, TEST_CARD_NAME, TEST_CARD_ACTUAL,
@@ -21,7 +23,13 @@ from locators.login_page_locators import LoginPageLocators
 
 @pytest.fixture
 def driver():
-    driver = Chrome()
+    options = Options()
+    options.add_argument("--headless=new")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--window-size=1920,1080")
+
+    driver = webdriver.Chrome(options=options)
     yield driver
     driver.quit()
 
